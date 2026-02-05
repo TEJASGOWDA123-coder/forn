@@ -1,0 +1,306 @@
+:root {
+  --auth-bg-dark: #0f172a;
+  --auth-bg-light: #1e293b;
+  --auth-accent: #8b5cf6;
+  /* Violet */
+  --auth-accent-glow: rgba(139, 92, 246, 0.5);
+  --auth-text-main: #f8fafc;
+  --auth-text-muted: #94a3b8;
+  --glass-bg: rgba(255, 255, 255, 0.05);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --glass-highlight: rgba(255, 255, 255, 0.2);
+  --input-bg: rgba(0, 0, 0, 0.2);
+  --btn-gradient: linear-gradient(135deg, #6366f1, #8b5cf6, #ec4899);
+}
+
+@keyframes drift {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+/* Scoped to auth-page to avoid global side effects */
+.auth-page {
+  /* Ensure these resets apply within the page */
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  color: var(--auth-text-main);
+
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background:
+    radial-gradient(circle at 15% 50%, rgba(99, 102, 241, 0.15) 0%, transparent 50%),
+    radial-gradient(circle at 85% 30%, rgba(236, 72, 153, 0.15) 0%, transparent 50%),
+    var(--auth-bg-dark);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Background animated orbs/glows */
+.auth-page::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.03) 0%, transparent 60%);
+  animation: drift 20s infinite linear;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.auth-shell {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  z-index: 1;
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-radius: 24px;
+  border: 1px solid var(--glass-border);
+  box-shadow:
+    0 25px 50px -12px rgba(0, 0, 0, 0.5),
+    0 0 0 1px var(--glass-border) inset;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.auth-shell:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 30px 60px -12px rgba(0, 0, 0, 0.6),
+    0 0 0 1px var(--glass-highlight) inset;
+}
+
+.auth-brand {
+  padding: 40px 32px 20px;
+  text-align: center;
+  border-bottom: 1px solid var(--glass-border);
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0.02), transparent);
+}
+
+.auth-brandTitle {
+  font-size: 2rem;
+  font-weight: 800;
+  margin: 0;
+  background: linear-gradient(to right, #fff, #94a3b8);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  letter-spacing: -0.02em;
+}
+
+.auth-brandSubtitle {
+  margin-top: 8px;
+  font-size: 0.95rem;
+  color: var(--auth-text-muted);
+  line-height: 1.5;
+}
+
+.auth-badges {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 16px;
+  flex-wrap: wrap;
+}
+
+.auth-badge {
+  font-size: 0.75rem;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--glass-border);
+  color: var(--auth-text-muted);
+  transition: all 0.2s;
+}
+
+.auth-badge:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+  border-color: var(--glass-highlight);
+}
+
+.auth-panel {
+  padding: 32px;
+}
+
+.auth-header {
+  margin-bottom: 24px;
+  text-align: center;
+}
+
+.auth-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: white;
+  margin: 0 0 8px;
+}
+
+.auth-subtitle {
+  color: var(--auth-text-muted);
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.auth-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.auth-label {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--auth-text-muted);
+  margin-left: 4px;
+}
+
+.auth-input {
+  background: var(--input-bg);
+  border: 1px solid var(--glass-border);
+  padding: 12px 16px;
+  border-radius: 12px;
+  color: white;
+  font-size: 1rem;
+  transition: all 0.2s;
+}
+
+.auth-input:focus {
+  outline: none;
+  border-color: var(--auth-accent);
+  box-shadow: 0 0 0 4px var(--auth-accent-glow);
+  background: rgba(0, 0, 0, 0.4);
+}
+
+.auth-input::placeholder {
+  color: rgba(255, 255, 255, 0.3);
+}
+
+.auth-primaryBtn {
+  margin-top: 8px;
+  padding: 14px;
+  border-radius: 12px;
+  border: none;
+  background: var(--btn-gradient);
+  color: white;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.2s;
+  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+}
+
+.auth-primaryBtn:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+.auth-primaryBtn:active {
+  transform: translateY(0);
+}
+
+.auth-divider {
+  display: flex;
+  align-items: center;
+  text-align: center;
+  margin: 24px 0;
+  color: var(--auth-text-muted);
+  font-size: 0.8rem;
+}
+
+.auth-divider::before,
+.auth-divider::after {
+  content: '';
+  flex: 1;
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.auth-divider::before {
+  margin-right: 12px;
+}
+
+.auth-divider::after {
+  margin-left: 12px;
+}
+
+.auth-googleWrap {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+/* Customizing the google button container to fit style if possible, 
+   though iframe content is protected. We wrap it nicely. */
+#google-login-btn {
+  overflow: hidden;
+  border-radius: 4px;
+  /* Matches Google's standard slightly */
+}
+
+.auth-linkBtn {
+  background: none;
+  border: none;
+  color: var(--auth-text-muted);
+  font-size: 0.9rem;
+  cursor: pointer;
+  padding: 8px;
+  transition: color 0.2s;
+  width: 100%;
+}
+
+.auth-linkBtn:hover {
+  color: white;
+  text-decoration: underline;
+}
+
+.auth-footer {
+  text-align: center;
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.4);
+  margin-top: 10px;
+}
+
+.auth-error {
+  background: rgba(220, 38, 38, 0.2);
+  border: 1px solid rgba(220, 38, 38, 0.5);
+  color: #fca5a5;
+  padding: 12px;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  text-align: center;
+  margin-bottom: 16px;
+  animation: float 0.3s ease-out;
+}
